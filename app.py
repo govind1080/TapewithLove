@@ -9,6 +9,7 @@ from flask import request, jsonify
 
 app = Flask(__name__)
 
+initialize_database()
 
 @app.route("/")
 def home():
@@ -88,6 +89,5 @@ def recipient(uuid):
     )
 
 if __name__ == "__main__":
-    initialize_database()
     app.run(debug=True)
 
