@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+*.pyc
+
+models.db
+database.db
+
+.env
+
+.vscode/
+*.log
+
+database/database.db

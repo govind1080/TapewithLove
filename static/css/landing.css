@@ -1,0 +1,143 @@
+/* ==========================
+   LANDING SCENE
+========================== */
+
+#landing{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/* ==========================
+   HERO
+========================== */
+
+.hero{
+
+    width:90%;
+
+    max-width:900px;
+
+    text-align:center;
+
+}
+
+/* ==========================
+   TITLE
+========================== */
+
+.hero h1{
+
+    font-family:"Pixelify Sans",sans-serif;
+
+    font-size:72px;
+
+    color:var(--text);
+
+}
+
+/* ==========================
+   SUBTITLE
+========================== */
+
+.hero p{
+
+    margin-top:18px;
+
+    font-size:22px;
+
+    color:var(--subtext);
+
+}
+
+/* ==========================
+   CASSETTE
+========================== */
+
+.cassette-wrapper{
+
+    width:430px;
+
+    margin:50px auto;
+
+    animation:float 4s ease-in-out infinite;
+
+}
+
+.cassette{
+
+    width:100%;
+
+    cursor:pointer;
+
+}
+
+.cassette img{
+
+    width:100%;
+
+    display:block;
+
+    user-select:none;
+
+    pointer-events:none;
+
+}
+
+/* ==========================
+   CLICK TEXT
+========================== */
+
+.click-text{
+
+    margin-top:20px;
+
+    font-size:18px;
+
+    color:var(--subtext);
+
+    opacity:.8;
+
+}
+
+/* ==========================
+   FLOAT
+========================== */
+
+@keyframes float{
+
+    0%{
+
+        transform:translateY(0) rotate(0deg);
+
+    }
+
+    25%{
+
+        transform:translateY(-8px) rotate(-1deg);
+
+    }
+
+    50%{
+
+        transform:translateY(-14px) rotate(0deg);
+
+    }
+
+    75%{
+
+        transform:translateY(-8px) rotate(1deg);
+
+    }
+
+    100%{
+
+        transform:translateY(0) rotate(0deg);
+
+    }
+
+}

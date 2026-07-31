@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+
+{% block title %}
+Tape With Love
+{% endblock %}
+
+{% block content %}
+
+<!-- Landing Scene -->
+<section id="landing" class="scene">
+
+    <div class="hero">
+
+        <h1 id="title">Tape With Love</h1>
+
+        <p id="subtitle">
+            Someone made something just for you.
+        </p>
+
+        <div class="cassette-wrapper">
+            <div class="cassette">
+                <img src="{{ url_for('static', filename='images/cassette.png') }}"
+                     alt="Cassette">
+            </div>
+        </div>
+
+        <p class="click-text">
+            Click the cassette to begin
+        </p>
+
+    </div>
+
+</section>
+
+<!-- Theme Scene -->
+<section id="theme" class="scene hidden">
+
+    <div class="theme-container">
+
+        <h2 class="theme-title"> Choose Your Theme</h2>
+
+        <p class="theme-subtitle"> Pick the mood of your mixtape.</p>
+
+        <div class="theme-grid">
+
+            <div class="theme-card" data-theme="vintage">
+                <img src="{{ url_for('static', filename='images/themes/vintage.png') }}" alt="Vintage Floral">
+                <span>Vintage Floral </span>
+            
+            </div>
+            
+            <div class="theme-card" data-theme="dreamy">
+                <img src="{{ url_for('static', filename='images/themes/dreamy.png') }}" alt="Dreamy Pastel">
+                <span>Dreamy Pastel </span>
+            
+            </div>
+            
+            <div class="theme-card" data-theme="ocean">
+                <img src="{{ url_for('static', filename='images/themes/ocean.png') }}" alt="Ocean Breeze">
+                <span>Ocean Breeze </span>
+            
+            </div>
+            
+            <div class="theme-card" data-theme="night">
+                <img src="{{ url_for('static', filename='images/themes/night.png') }}" alt="Night City">
+                <span>Night City </span>
+            
+            </div>
+            
+            <div class="theme-card" data-theme="garden">
+                <img src="{{ url_for('static', filename='images/themes/garden.png') }}" alt="Green Garden">
+                <span>Green Garden </span>
+            
+            </div>
+
+        </div>
+
+        <button id="themeNext" disabled>
+            
+            Continue →
+        
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Creator Scene -->
+<section id="creator" class="scene hidden">
+
+    <div class="creator-container">
+
+        <div class="cassette-area">
+
+            <img
+                id="creatorCassette"
+                src=""
+                data-base="/static/images/themes/"
+                alt="Cassette">
+
+        </div>
+
+        <div class="creator-form">
+
+            <h3>📼 Give your tape a name</h3>
+
+            <input
+                type="text"
+                id="mixtapeTitle"
+                placeholder="Mixtape Title">
+
+            <h3>💌 Write your letter</h3>
+
+            <textarea
+                id="letter"
+                placeholder="Pour your heart out..."></textarea>
+
+            <div class="songs">
+
+                <h3>🎵 Add your soundtrack</h3>
+
+                <input
+                    type="url"
+                    class="spotify-input"
+                    placeholder="Paste Spotify track link...">
+
+                <input
+                    type="url"
+                    class="spotify-input"
+                    placeholder="Paste Spotify track link...">
+
+                <input
+                    type="url"
+                    class="spotify-input"
+                    placeholder="Paste Spotify track link...">
+
+                <input
+                    type="url"
+                    class="spotify-input"
+                    placeholder="Paste Spotify track link...">
+
+                <input
+                    type="url"
+                    class="spotify-input"
+                    placeholder="Paste Spotify track link...">
+
+            </div>
+
+            <button id="publishBtn">
+
+                ❤️ Publish Mixtape
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================
+     PUBLISH SUCCESS MODAL
+========================== -->
+
+<div id="publishModal" class="modal hidden">
+
+    <div class="modal-card">
+
+        <div class="heart">❤️</div>
+
+        <h2>Your mixtape is ready!</h2>
+
+        <p>
+            Your special tape is all set.
+            Share it with your person ✨
+        </p>
+
+        <div class="link-box">
+
+            <input
+                id="shareLink"
+                type="text"
+                readonly>
+
+            <button id="copyBtn">
+
+                Copy Link 📋
+
+            </button>
+
+        </div>
+
+        <button id="openTapeBtn">
+
+            Open Tape 📼
+
+        </button>
+
+        <button id="newTapeBtn">
+
+            Create Another Tape ♪
+
+        </button>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}

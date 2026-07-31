@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ mixtape.title }}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Caveat:wght@500&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/recipient.css') }}">
+
+</head>
+
+<body>
+
+<div
+    class="background"
+    style="--bg-image: url('{{ url_for('static', filename='images/backgrounds/' ~ mixtape.theme ~ '.jpg') }}');">
+</div>
+
+<div class="overlay"></div>
+
+<div class="particles">
+
+    {% for i in range(15) %}
+        <span>✦</span>
+    {% endfor %}
+
+</div>
+
+<main class="glass-card">
+
+    <div class="hero">
+
+    <img
+        class="cassette"
+        src="{{ url_for('static',
+        filename='images/cassettes/' ~ mixtape.theme ~ '.jpg') }}"
+        alt="Cassette">
+
+    <h1 class="mixtape-title">
+
+        {{ mixtape.title }}
+
+    </h1>
+
+</div>
+
+    <section class="letter-card">
+
+    <div class="tape tape-left"></div>
+
+    <div class="tape tape-right"></div>
+
+    <p>
+
+        {{ mixtape.letter }}
+
+    </p>
+
+</section>
+
+    <section class="songs">
+
+        <h2>
+
+            ❤ Play our songs ❤
+
+        </h2>
+
+        {% for song in songs %}
+
+        <iframe
+
+            src="https://open.spotify.com/embed/track/{{ song.track_id }}"
+
+            loading="lazy"
+
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+
+        </iframe>
+
+        {% endfor %}
+
+    </section>
+
+    <img
+
+        src="{{ url_for('static',
+        filename='images/signature.png') }}"
+
+        class="signature"
+
+        alt="Signature">
+
+</main>
+
+<!-- GSAP Library -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+
+<!-- Your JS -->
+    <script src="{{ url_for('static', filename='js/recipient.js') }}"></script>
+
+</body>
+
+</html>

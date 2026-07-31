@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}
+Create Mixtape
+{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/create.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section id="create">
+
+    <div class="desk">
+
+        <div class="cassette-area">
+
+            <img
+                id="cassettePreview"
+                src="{{ url_for('static', filename='images/themes/' + theme + '.png') }}"
+                alt="Cassette">
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/create.js') }}"></script>
+{% endblock %}

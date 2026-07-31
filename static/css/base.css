@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Pixelify+Sans:wght@400..700&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* ==========================
+   VARIABLES
+========================== */
+
+:root{
+
+    --bg:#C6DEE5;
+
+    --text:#1E1E1E;
+
+    --subtext:#444444;
+
+    --button:#111111;
+
+    --button-hover:#222222;
+
+    --shadow:0 15px 40px rgba(0,0,0,.18);
+
+}
+
+/* ==========================
+   RESET
+========================== */
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+/* ==========================
+   BODY
+========================== */
+
+body{
+
+    font-family:"Poppins",sans-serif;
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    min-height:100vh;
+
+    overflow:hidden;
+
+}
+
+/* ==========================
+   SCENES
+========================== */
+
+.scene{
+
+    width:100%;
+
+    min-height:100vh;
+
+    position:absolute;
+
+    inset:0;
+
+}
+
+.hidden{
+
+    display:none !important;
+
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+
+button{
+
+    font-family:"Poppins",sans-serif;
+
+    border:none;
+
+    cursor:pointer;
+
+}

@@ -1,0 +1,82 @@
+#create{
+
+    width:100%;
+
+    min-height:100vh;
+
+    background:url("../images/backgrounds/wood.png");
+
+    background-size:cover;
+
+    background-position:center;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.desk{
+
+    width:100%;
+
+    max-width:1400px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.cassette-area{
+
+    width:420px;
+
+    transition:.4s ease;
+
+}
+
+.cassette-area img{
+
+    width:100%;
+
+    display:block;
+
+    filter:drop-shadow(0 20px 35px rgba(0,0,0,.25));
+
+}
+
+#cassettePreview{
+
+    width:520px;
+
+    transition:
+        transform .35s ease,
+        filter .35s ease;
+
+    filter:drop-shadow(0 28px 40px rgba(0,0,0,.28));
+
+    cursor:pointer;
+
+    will-change:transform;
+
+}
+
+#cassettePreview:hover{
+
+    transform:
+        rotate(-1deg)
+        translateY(-8px)
+        scale(1.02);
+
+}
+
+#cassettePreview:active{
+
+    cursor:grabbing;
+
+}

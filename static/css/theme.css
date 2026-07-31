@@ -1,0 +1,307 @@
+/* ==========================
+   THEME SCENE
+========================== */
+
+#theme{
+
+    position:relative;
+
+    min-height:100vh;
+
+    background:url("../images/backgrounds/wood.png");
+
+    background-size:cover;
+
+    background-position:center;
+
+    overflow-y:auto;
+
+    padding:50px 40px 80px;
+
+}
+
+#theme:not(.hidden){
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/* Dark overlay */
+
+#theme::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:rgba(0,0,0,.08);
+
+}
+
+/* ==========================
+   CONTAINER
+========================== */
+
+.theme-container{
+
+    position:relative;
+
+    z-index:1;
+
+    width:100%;
+
+    max-width:1200px;
+
+    text-align:center;
+
+}
+
+.theme-container h2{
+
+    font-family:"Pixelify Sans",sans-serif;
+
+    font-size:52px;
+
+    color:#2b2b2b;
+
+}
+
+.theme-container p{
+
+    margin-top:10px;
+
+    margin-bottom:35px;
+
+    font-size:20px;
+
+    color:#555;
+
+}
+
+/* ==========================
+   GRID
+========================== */
+
+.theme-grid{
+
+    margin-top:30px;
+
+    display:grid;
+
+    grid-template-columns:repeat(3, 1fr);
+
+    gap:15px 60px;
+
+    justify-items:center;
+
+}
+
+/* Last row centered */
+
+.theme-card:nth-child(4){
+
+    grid-column:1 / 2;
+
+    justify-self:end;
+
+}
+
+.theme-card:nth-child(5){
+
+    grid-column:3 / 4;
+
+    justify-self:start;
+
+}
+
+/* ==========================
+   CARD
+========================== */
+
+.theme-card{
+
+    width:210px;
+
+    cursor:pointer;
+
+    user-select:none;
+
+    transition:transform .35s ease;
+
+}
+
+/* Different rotations */
+
+.theme-card:nth-child(1){
+
+    transform:rotate(-3deg);
+
+}
+
+.theme-card:nth-child(2){
+
+    transform:rotate(2deg);
+
+}
+
+.theme-card:nth-child(3){
+
+    transform:rotate(-2deg);
+
+}
+
+.theme-card:nth-child(4){
+
+    transform:rotate(3deg);
+
+}
+
+.theme-card:nth-child(5){
+
+    transform:rotate(-3deg);
+
+}
+
+.theme-card img{
+
+    width:100%;
+
+    display:block;
+
+    filter:drop-shadow(0 18px 30px rgba(0,0,0,.25));
+
+}
+
+/* Theme Name */
+
+.theme-card span{
+
+    display:block;
+
+    margin-top:18px;
+
+    text-align:center;
+
+    font-size:19px;
+
+    font-weight:600;
+
+    color:#3b3026;
+
+}
+
+/* Hover */
+
+.theme-card:hover{
+
+    transform:
+        translateY(-12px)
+        scale(1.03);
+
+}
+
+/* Selected */
+
+.theme-card.selected img{
+
+    filter:drop-shadow(0 22px 30px rgba(0,0,0,.30));
+
+}
+
+/* Continue Button */
+
+#themeNext{
+
+    margin-top:30px;
+
+    padding:16px 38px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:#1f1f1f;
+
+    color:white;
+
+    font-size:18px;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transform:translateY(15px);
+
+    transition:all .35s ease;
+
+}
+
+#themeNext.show{
+
+    opacity:1;
+
+    pointer-events:auto;
+
+    transform:translateY(0);
+
+}
+
+#themeNext:hover{
+
+    transform:translateY(-3px);
+
+}
+
+/* Center last row */
+
+.theme-card:nth-child(4){
+
+    grid-column:1 / 2;
+
+    justify-self:end;
+
+}
+
+.theme-card:nth-child(5){
+
+    grid-column:3 / 4;
+
+    justify-self:start;
+
+}
+
+/* Selected cassette */
+
+.theme-card.selected{
+
+    transform:
+        translateY(-12px)
+        scale(1.05);
+
+}
+
+.theme-card.selected img{
+
+    filter:drop-shadow(0 24px 36px rgba(0,0,0,.35));
+
+}
+
+/* Dim unselected */
+
+.theme-grid.has-selection .theme-card{
+
+    opacity:.45;
+
+}
+
+.theme-grid.has-selection .theme-card.selected{
+
+    opacity:1;
+
+}
